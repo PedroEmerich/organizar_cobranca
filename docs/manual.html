@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sistema de Cobranças — Manual de instalação</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 20mm; }
+  :root {
+    --accent: #3657d6; --accent-soft: #eef1fd; --accent-dark: #233c9e;
+    --text: #1c2230; --muted: #5d6573; --line: #e3e6ec; --bg: #f5f6f8;
+    --ok: #1d7f53; --ok-soft: #eaf6f0; --warn: #8a5a00; --warn-soft: #fff6e2;
+    --late: #b8433c; --late-soft: #fcf1f0; --wa: #1fa855; --wa-bubble: #d9fdd3;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: 'Inter', sans-serif; color: var(--text); font-size: 10.6pt; line-height: 1.45; }
+  h1, h2, h3 { margin: 0; letter-spacing: -.01em; }
+  p { margin: 0 0 8pt; }
+  b, strong { font-weight: 600; }
+  .pagina { break-after: page; }
+  .pagina:last-child { break-after: auto; }
+
+  /* ---------- Capa ---------- */
+  .capa-topo {
+    background: var(--accent); color: #fff; border-radius: 18pt; padding: 24pt 26pt 22pt;
+    position: relative; overflow: hidden;
+  }
+  .capa-topo::after {
+    content: ""; position: absolute; right: -40pt; top: -40pt; width: 180pt; height: 180pt;
+    border-radius: 50%; background: rgba(255,255,255,.08);
+  }
+  .capa-topo .rot { font-size: 10pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .8; margin-bottom: 10pt; }
+  .capa-topo h1 { font-size: 27pt; line-height: 1.1; font-weight: 700; margin-bottom: 10pt; }
+  .capa-topo p { font-size: 13pt; opacity: .92; margin: 0; max-width: 380pt; }
+  .tempo { display: inline-flex; gap: 6pt; align-items: center; margin-top: 16pt; background: rgba(255,255,255,.16); padding: 5pt 12pt; border-radius: 99pt; font-size: 10.5pt; font-weight: 600; }
+
+  .sub { font-size: 10pt; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 15pt 0 8pt; }
+  .precisa { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10pt; }
+  .precisa div { background: var(--bg); border-radius: 12pt; padding: 9pt 11pt 8pt; font-size: 10.5pt; }
+  .precisa .ic { font-size: 15pt; display: block; margin-bottom: 2pt; }
+  .precisa b { display: block; font-size: 11pt; }
+
+  .links { border: 1.5pt solid var(--accent); border-radius: 14pt; padding: 14pt 16pt; background: var(--accent-soft); }
+  .links p { margin-bottom: 8pt; }
+  .link-item { display: flex; gap: 10pt; align-items: flex-start; margin-top: 8pt; }
+  .link-tag { flex: none; background: var(--accent); color: #fff; font-weight: 700; font-size: 10pt; border-radius: 8pt; padding: 3pt 9pt; margin-top: 1pt; }
+
+  .mapa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; }
+  .mapa div { border: 1pt solid var(--line); border-radius: 12pt; padding: 11pt 10pt; font-size: 10pt; color: var(--muted); }
+  .mapa .n { display: inline-flex; width: 20pt; height: 20pt; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 10pt; align-items: center; justify-content: center; margin-bottom: 6pt; }
+  .mapa b { display: block; color: var(--text); font-size: 11pt; margin-bottom: 2pt; }
+  .onde { display: inline-block; font-size: 8.5pt; font-weight: 600; border-radius: 99pt; padding: 1pt 7pt; margin-top: 6pt; }
+  .onde.pc { background: #eef0f4; color: #4a5160; }
+  .onde.mob { background: var(--ok-soft); color: var(--ok); }
+
+  /* ---------- Passos ---------- */
+  .passo-cab { display: flex; align-items: center; gap: 12pt; margin-bottom: 4pt; }
+  .passo-num { flex: none; width: 34pt; height: 34pt; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 16pt; display: flex; align-items: center; justify-content: center; }
+  .passo-cab h2 { font-size: 19pt; font-weight: 700; }
+  .passo-cab .onde { margin: 0 0 0 auto; font-size: 9pt; padding: 3pt 10pt; }
+  .passo-intro { color: var(--muted); margin: 0 0 11pt 46pt; font-size: 10.6pt; }
+
+  ol.etapas { list-style: none; padding: 0; margin: 0 0 14pt; counter-reset: e; }
+  ol.etapas > li { position: relative; padding: 0 0 9pt 46pt; counter-increment: e; }
+  ol.etapas > li::before {
+    content: counter(e); position: absolute; left: 9pt; top: 0; width: 20pt; height: 20pt; border-radius: 50%;
+    border: 1.3pt solid var(--accent); color: var(--accent); font-weight: 700; font-size: 9.5pt;
+    display: flex; align-items: center; justify-content: center; background: #fff;
+  }
+  ol.etapas > li::after { content: ""; position: absolute; left: 19pt; top: 22pt; bottom: 2pt; width: 1.2pt; background: var(--line); }
+  ol.etapas > li:last-child::after { display: none; }
+  ol.etapas > li p { margin: 0 0 5pt; }
+  ol.etapas > li .obs { color: var(--muted); font-size: 10pt; }
+
+  /* Imitações de botões e menus das telas do Google */
+  .bt { display: inline-block; background: #0b57d0; color: #fff; font-weight: 600; font-size: 9.8pt; padding: 2pt 10pt; border-radius: 99pt; white-space: nowrap; line-height: 1.5; }
+  .bt.cl { background: #fff; color: #0b57d0; border: 1pt solid #c4c9d2; }
+  .bt.tx { background: none; color: #0b57d0; padding: 0 2pt; text-decoration: underline; }
+  .mn { display: inline-block; background: #f1f3f4; border: 1pt solid #dadce0; color: #202124; font-weight: 600; font-size: 9.8pt; padding: 1pt 8pt; border-radius: 5pt; white-space: nowrap; }
+  .seta { color: var(--muted); margin: 0 3pt; }
+  .campo-ex { display: flex; gap: 10pt; align-items: baseline; font-size: 10pt; background: var(--bg); border-radius: 8pt; padding: 6pt 10pt; margin: 4pt 0; }
+  .campo-ex span { color: var(--muted); width: 105pt; flex: none; }
+  .estreito .campo-ex span { width: 78pt; }
+
+  .caixa { border-radius: 12pt; padding: 11pt 14pt; margin: 4pt 0 12pt; font-size: 10.4pt; }
+  .caixa p:last-child { margin: 0; }
+  .caixa .tit { font-weight: 700; display: block; margin-bottom: 3pt; }
+  .caixa.dica { background: var(--accent-soft); }
+  .caixa.dica .tit { color: var(--accent-dark); }
+  .caixa.atencao { background: var(--warn-soft); }
+  .caixa.atencao .tit { color: var(--warn); }
+  .caixa.ok { background: var(--ok-soft); }
+  .caixa.ok .tit { color: var(--ok); }
+
+  /* Tela do Google "não verificado" (ilustração) */
+  .tela-google { border: 1pt solid #dadce0; border-radius: 12pt; padding: 14pt 16pt; font-size: 10pt; color: #3c4043; margin: 6pt 0 8pt; background: #fff; }
+  .tela-google .g-tit { font-size: 13pt; color: #202124; font-weight: 600; margin-bottom: 6pt; display: flex; align-items: center; gap: 7pt; }
+  .tela-google .g-alerta { color: #d93025; font-size: 15pt; }
+  .tela-google .g-link { color: #0b57d0; text-decoration: underline; font-weight: 600; }
+  .tela-google .marca { outline: 2pt solid #f5a524; outline-offset: 2pt; border-radius: 3pt; }
+
+  /* Celular */
+  .duas { display: grid; grid-template-columns: 1fr 150pt; gap: 18pt; align-items: start; }
+  .duas.esq { grid-template-columns: 150pt 1fr; }
+  .cel { width: 150pt; border-radius: 22pt; border: 5pt solid #1c2230; overflow: hidden; box-shadow: 0 6pt 18pt rgba(16,24,40,.16); background: #fff; }
+  .cel img { display: block; width: 100%; }
+  .legenda { text-align: center; font-size: 9pt; color: var(--muted); margin-top: 6pt; }
+
+  /* Conversa de WhatsApp (ilustração) */
+  .wa { background: #efeae2; border-radius: 14pt; padding: 12pt; font-size: 10pt; }
+  .wa-topo { display: flex; align-items: center; gap: 8pt; margin: -12pt -12pt 10pt; padding: 8pt 12pt; background: #008069; color: #fff; border-radius: 14pt 14pt 0 0; font-weight: 600; }
+  .wa-av { width: 20pt; height: 20pt; border-radius: 50%; background: rgba(255,255,255,.3); display: inline-flex; align-items: center; justify-content: center; font-size: 10pt; }
+  .bolha { max-width: 85%; padding: 6pt 9pt; border-radius: 9pt; margin-bottom: 7pt; box-shadow: 0 1pt 1pt rgba(0,0,0,.08); }
+  .bolha.eu { background: var(--wa-bubble); margin-left: auto; }
+  .bolha.ele { background: #fff; }
+  .bolha .hora { display: block; text-align: right; font-size: 7.5pt; color: #667781; margin-top: 2pt; }
+  .chave { background: #fff3c4; font-weight: 700; padding: 0 3pt; border-radius: 3pt; }
+  .wa-digitar { display: flex; gap: 6pt; align-items: center; margin-top: 4pt; }
+  .wa-digitar div { flex: 1; background: #fff; border-radius: 99pt; padding: 5pt 10pt; color: #3b4a54; }
+  .wa-enviar { width: 24pt; height: 24pt; border-radius: 50%; background: var(--wa); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 11pt; outline: 2pt solid #f5a524; outline-offset: 2pt; }
+
+  /* Dia a dia */
+  .uso { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14pt; margin: 6pt 0 14pt; }
+  .uso .cel { width: 100%; border-width: 4pt; border-radius: 18pt; }
+  .uso h3 { font-size: 11.5pt; margin: 10pt 0 3pt; }
+  .uso p { font-size: 9.8pt; color: var(--muted); margin: 0; }
+  .zap-msg { background: #fff; border-radius: 9pt; padding: 8pt 10pt; font-size: 9.6pt; line-height: 1.45; box-shadow: 0 1pt 1pt rgba(0,0,0,.08); }
+
+  /* FAQ */
+  .faq { border-top: 1pt solid var(--line); }
+  .faq > div { display: grid; grid-template-columns: 175pt 1fr; gap: 14pt; padding: 10pt 0; border-bottom: 1pt solid var(--line); font-size: 10.3pt; break-inside: avoid; }
+  .faq b { font-size: 10.6pt; }
+  .faq p { margin: 0 0 4pt; }
+  .faq p:last-child { margin: 0; }
+
+  .titulo-sec { font-size: 20pt; font-weight: 700; margin-bottom: 4pt; }
+  .intro-sec { color: var(--muted); margin-bottom: 16pt; }
+  .fim { text-align: center; margin-top: 4pt; padding: 12pt; background: var(--ok-soft); border-radius: 14pt; color: var(--ok); }
+  .fim b { display: block; font-size: 14pt; margin-bottom: 2pt; }
+  .evitar-quebra, .precisa, .mapa, .links, .caixa, .fim, .duas, .uso, .tela-google, .wa, .capa-topo { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ======================= CAPA ======================= -->
+<section class="pagina">
+  <div class="capa-topo">
+    <div class="rot">Manual de instalação</div>
+    <h1>Sistema de Cobranças</h1>
+    <p>Todo dia de manhã, o seu WhatsApp avisa quem você precisa cobrar. Este guia mostra como deixar tudo funcionando, passo a passo.</p>
+    <div class="tempo">⏱ Leva uns 15 minutos · só precisa fazer uma vez</div>
+  </div>
+
+  <div class="sub">Você vai precisar de</div>
+  <div class="precisa">
+    <div><span class="ic">💻</span><b>Um computador</b>só nos passos 1 e 2 (uns 10 minutos)</div>
+    <div><span class="ic">📱</span><b>Seu celular</b>com o WhatsApp que vai receber os lembretes</div>
+    <div><span class="ic">✉️</span><b>Sua conta Google</b>o seu Gmail, com a senha em mãos</div>
+  </div>
+
+  <div class="sub">Os 2 links que você recebeu</div>
+  <div class="links">
+    <p>Junto com este manual, você recebeu uma mensagem com <b>dois links</b>. Deixe essa mensagem à mão: você vai usar cada link em um passo.</p>
+    <div class="link-item"><span class="link-tag">Link 1</span><div><b>Copiar o sistema</b>: cria o sistema na <b>sua</b> conta Google. Use no <b>computador</b>, no passo 1.</div></div>
+    <div class="link-item"><span class="link-tag">Link 2</span><div><b>Ativar o WhatsApp</b>: libera o envio das mensagens para você. Use no <b>celular</b>, no passo 4.</div></div>
+  </div>
+
+  <div class="sub">O caminho completo</div>
+  <div class="mapa">
+    <div><span class="n">1</span><b>Copiar o sistema</b>Cria a sua cópia, que só você acessa.<br><span class="onde pc">💻 computador</span></div>
+    <div><span class="n">2</span><b>Publicar</b>Gera o endereço do seu sistema.<br><span class="onde pc">💻 computador</span></div>
+    <div><span class="n">3</span><b>Abrir no celular</b>E deixar o ícone na tela inicial.<br><span class="onde mob">📱 celular</span></div>
+    <div><span class="n">4</span><b>Ligar o WhatsApp</b>Para receber os lembretes.<br><span class="onde mob">📱 celular</span></div>
+  </div>
+
+  <div class="caixa dica" style="margin:12pt 0 0;padding:8pt 14pt">🔒 <b>Seus dados são só seus.</b> O sistema fica na sua conta Google: ninguém mais, nem quem te enviou este manual, vê seus clientes e valores.</div>
+</section>
+
+<!-- ======================= PASSO 1 e 2 ======================= -->
+<section class="pagina">
+  <div class="passo-cab"><span class="passo-num">1</span><h2>Copiar o sistema</h2><span class="onde pc">💻 no computador</span></div>
+  <p class="passo-intro">Aqui você cria a sua própria cópia do sistema.</p>
+  <ol class="etapas">
+    <li><p>No computador, abra o <b>Link 1</b>. Se pedir, entre com a <b>sua conta Google</b> (o seu Gmail).</p></li>
+    <li><p>Vai aparecer a tela <b>“Copiar documento”</b>. Clique em <span class="bt">Fazer uma cópia</span>.</p>
+      <p class="obs">Ela avisa que “os arquivos do Apps Script também serão copiados”. Está certo, é exatamente isso que a gente quer.</p></li>
+    <li><p>Abre uma planilha chamada <b>“Cópia de Sistema de Cobranças”</b>. Ela é a “casa” do sistema.</p></li>
+  </ol>
+  <div class="caixa atencao"><span class="tit">⚠️ Não apague essa planilha</span><p>Ela guarda o sistema. Mais tarde vai aparecer no seu Google Drive outra planilha, chamada <b>“Sistema de Cobranças — dados (não editar)”</b>, onde ficam os seus clientes. Não apague nem mexa nela também.</p></div>
+
+  <div class="passo-cab" style="margin-top:14pt"><span class="passo-num">2</span><h2>Publicar o sistema</h2><span class="onde pc">💻 no computador</span></div>
+  <p class="passo-intro">Agora você “liga” o sistema e ganha o endereço para abrir no celular.</p>
+  <ol class="etapas">
+    <li><p>Na planilha que abriu, clique no menu <span class="mn">Extensões</span><span class="seta">›</span><span class="mn">Apps Script</span>.</p>
+      <p class="obs">Abre uma nova aba cheia de código. Pode ignorar: <b>não precisa mudar nada nele.</b></p></li>
+    <li><p>No canto de cima, à direita, clique no botão azul <span class="bt">Implantar</span><span class="seta">›</span><span class="mn">Nova implantação</span>.</p></li>
+    <li><p>Ao lado de “Selecionar tipo”, clique na <b>engrenagem ⚙</b> e escolha <span class="mn">App da Web</span>.</p></li>
+    <li><p>Confira se os campos estão assim:</p>
+      <div class="campo-ex"><span>Descrição</span>pode deixar em branco</div>
+      <div class="campo-ex"><span>Executar como</span><b>Eu</b>&nbsp;(com o seu e-mail)</div>
+      <div class="campo-ex"><span>Quem pode acessar</span><b>Somente eu</b></div>
+    </li>
+    <li><p>Clique em <span class="bt">Implantar</span>. Em seguida, clique em <span class="bt">Autorizar acesso</span> e escolha a sua conta Google.</p>
+      <p class="obs">Continua na próxima página. 👉</p></li>
+  </ol>
+</section>
+
+<!-- ======================= PASSO 2 (cont.) ======================= -->
+<section class="pagina">
+  <div class="passo-cab"><span class="passo-num">2</span><h2>Publicar o sistema <span style="font-weight:500;color:var(--muted);font-size:14pt">(continuação)</span></h2></div>
+  <p class="passo-intro">Agora o Google vai pedir a sua permissão. Vai aparecer um aviso que assusta um pouco, mas é normal.</p>
+
+  <ol class="etapas" style="counter-reset: e 5">
+    <li><p>Vai aparecer uma tela parecida com esta:</p>
+      <div class="tela-google">
+        <div class="g-tit"><span class="g-alerta">⚠</span> O Google não verificou este app</div>
+        <p style="margin-bottom:8pt">O app está solicitando acesso a informações confidenciais na sua Conta do Google…</p>
+        <span class="g-link marca">Avançado</span> &nbsp;&nbsp; <span class="bt cl" style="float:right">Voltar à segurança</span>
+        <div style="clear:both"></div>
+        <p style="margin:10pt 0 0">… <span class="g-link marca">Acessar Sistema de Cobranças (não seguro)</span></p>
+      </div>
+      <p>Clique em <span class="bt tx">Avançado</span> (pequeno, embaixo, à esquerda) e depois em <span class="bt tx">Acessar Sistema de Cobranças (não seguro)</span>.</p>
+      <div class="caixa dica"><span class="tit">Por que aparece esse aviso?</span><p>O sistema foi feito sob medida para você e não está numa “loja” do Google, então o Google não o conhece. A cópia é sua e roda só na sua conta. Pode seguir sem medo.</p></div>
+    </li>
+    <li><p>Na tela seguinte, o Google mostra o que o sistema vai usar: guardar os dados numa planilha sua, mandar a mensagem do WhatsApp, rodar todo dia de manhã e, se o WhatsApp falhar, te mandar um e-mail.</p>
+      <p>Se aparecerem caixinhas, marque <b>“Selecionar tudo”</b>. Depois clique em <span class="bt">Continuar</span> (ou <span class="bt">Permitir</span>).</p></li>
+    <li><p>Pronto! Vai aparecer <b>“URL do app da Web”</b> com um endereço comprido, que começa com <i>https://script.google.com/…</i>. Clique em <span class="bt cl">Copiar</span>.</p></li>
+    <li><p><b>Mande esse endereço para você mesmo</b>, para abrir no celular. Por exemplo, pelo WhatsApp Web (na conversa com você mesmo) ou por e-mail.</p>
+      <p class="obs">Depois pode clicar em <span class="bt cl">Concluído</span> e fechar as abas do computador. O computador já cumpriu a parte dele. ✅</p></li>
+  </ol>
+
+  <div class="caixa atencao"><span class="tit">⚠️ Não faça uma nova implantação depois</span><p>Se um dia você repetir o passo 2, o endereço do sistema muda e o ícone antigo do celular para de funcionar. O lembrete diário continua funcionando normalmente.</p></div>
+</section>
+
+<!-- ======================= PASSO 3 ======================= -->
+<section class="pagina">
+  <div class="passo-cab"><span class="passo-num">3</span><h2>Abrir no celular</h2><span class="onde mob">📱 no celular</span></div>
+  <p class="passo-intro">Agora o sistema vira um “aplicativo” na tela do seu celular.</p>
+
+  <div class="duas">
+    <div>
+      <ol class="etapas">
+        <li><p>No celular, toque no endereço que você mandou para si mesmo no passo 2.</p></li>
+        <li><p>Se pedir para entrar, use a <b>mesma conta Google</b> do passo 1.</p></li>
+        <li><p>Vai abrir a tela <b>Hoje</b> do sistema. No começo ela fica vazia, porque ainda não tem nenhum cliente.</p>
+          <p class="obs">No topo pode aparecer uma faixa do Google dizendo que o app “foi criado por um usuário do Google Apps Script”. É normal.</p></li>
+        <li><p><b>Coloque o ícone na tela inicial</b>, para abrir como um aplicativo:</p>
+          <p><b>Android (Chrome):</b> toque nos <b>3 pontinhos ⋮</b> no canto de cima <span class="seta">›</span> <span class="mn">Adicionar à tela inicial</span> <span class="seta">›</span> <span class="mn">Adicionar</span>.</p>
+          <p><b>iPhone (Safari):</b> toque no botão <b>Compartilhar</b> (o quadrado com a seta ⬆) <span class="seta">›</span> <span class="mn">Adicionar à Tela de Início</span> <span class="seta">›</span> <span class="mn">Adicionar</span>.</p>
+          <p class="obs">No iPhone, se o link tiver aberto dentro do WhatsApp, toque antes em “Abrir no Safari”.</p></li>
+      </ol>
+      <div class="caixa ok"><span class="tit">✅ Feito!</span><p>A partir de agora, é só tocar no ícone <b>Cobranças</b> na tela do celular.</p></div>
+    </div>
+    <div>
+      <div class="cel"><img src="img/app-hoje.png" alt="Tela Hoje do sistema"></div>
+      <div class="legenda">A tela “Hoje” (com clientes de exemplo)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PASSO 4 ======================= -->
+<section class="pagina">
+  <div class="passo-cab"><span class="passo-num">4</span><h2>Ligar o WhatsApp</h2><span class="onde mob">📱 no celular</span></div>
+  <p class="passo-intro">Os lembretes chegam por um serviço gratuito chamado <b>CallMeBot</b>. Ele precisa da sua autorização, que você dá mandando uma mensagem.</p>
+
+  <div class="duas">
+    <div>
+      <ol class="etapas">
+        <li><p>No celular, toque no <b>Link 2</b>. O WhatsApp abre com uma mensagem <b>já escrita</b> em inglês:</p>
+          <p><i>“I allow callmebot to send me messages”</i> (quer dizer: “eu autorizo o callmebot a me mandar mensagens”).</p>
+          <p>É só tocar em <b>enviar ➤</b>. Não mude nada no texto.</p></li>
+        <li><p>Espere a resposta. Costuma chegar em <b>1 ou 2 minutos</b>, também em inglês, com a sua <b>chave</b> (um número):</p>
+          <p><i>“API Activated… Your APIKEY is <span class="chave">1234567</span>”</i></p>
+          <p><b>Copie só o número da chave.</b> No exemplo, seria <b>1234567</b>.</p>
+          <p class="obs">Dica: salve esse contato como <b>“Lembretes de Cobrança”</b>. É dele que vão chegar os avisos.</p></li>
+      </ol>
+    </div>
+    <div class="wa">
+      <div class="wa-topo"><span class="wa-av">🤖</span> CallMeBot</div>
+      <div class="bolha eu">I allow callmebot to send me messages<span class="hora">08:01 ✓✓</span></div>
+      <div class="bolha ele">API Activated for your phone number. Your APIKEY is <span class="chave">1234567</span><span class="hora">08:02</span></div>
+      <div class="wa-digitar"><div>Mensagem</div><span class="wa-enviar">➤</span></div>
+      <div class="legenda" style="margin-top:8pt">Exemplo: a sua chave será outro número</div>
+    </div>
+  </div>
+
+  <div class="duas esq" style="margin-top:0;grid-template-columns:128pt 1fr">
+    <div>
+      <div class="cel" style="width:128pt"><img src="img/app-ajustes-ok.png" alt="Tela de Ajustes configurada"></div>
+      <div class="legenda">É assim que fica quando está tudo certo</div>
+    </div>
+    <div>
+      <ol class="etapas estreito" style="counter-reset: e 2">
+        <li><p>Abra o sistema e toque na <b>engrenagem ⚙</b>, no canto de cima à direita. É a tela de <b>Ajustes</b>.</p></li>
+        <li><p>Preencha:</p>
+          <div class="campo-ex"><span>WhatsApp</span>com DDD: <b>11 99999-8888</b></div>
+          <div class="campo-ex"><span>Chave do CallMeBot</span>cole o número que chegou</div>
+          <div class="campo-ex"><span>Horário</span>a hora que quer receber o aviso</div>
+          <p style="margin-top:6pt">Toque em <b>Salvar</b>. Deve aparecer, em verde: <b>“✅ Lembrete diário ativo às 8h”</b>.</p></li>
+        <li><p>Toque em <b>“Enviar mensagem de teste”</b>. Em alguns segundos chega uma mensagem no seu WhatsApp. 🎉</p></li>
+      </ol>
+    </div>
+  </div>
+  <div class="fim"><b>Pronto, está tudo funcionando!</b>Agora é só cadastrar os seus clientes (veja na próxima página).</div>
+</section>
+
+<!-- ======================= DIA A DIA ======================= -->
+<section class="pagina">
+  <h2 class="titulo-sec">Como usar no dia a dia</h2>
+  <p class="intro-sec">O sistema tem só duas telas principais. Na barra de baixo você troca entre elas.</p>
+
+  <div class="uso">
+    <div>
+      <div class="cel"><img src="img/app-clientes.png" alt="Tela Clientes"></div>
+      <h3>1. Cadastrar clientes</h3>
+      <p>Toque em <b>Clientes</b>, na barra de baixo, e depois no botão azul <b>+ Novo cliente</b>. Para mudar ou pausar um cliente, toque no nome dele.</p>
+    </div>
+    <div>
+      <div class="cel"><img src="img/app-form.png" alt="Formulário de cadastro"></div>
+      <h3>2. Dizer quando cobrar</h3>
+      <p>Coloque nome, valor e escolha <b>“Quando cobrar?”</b>: só uma vez, todo mês, toda semana… Embaixo aparece uma frase confirmando. Toque em <b>Salvar</b>.</p>
+    </div>
+    <div>
+      <div class="cel"><img src="img/app-hoje.png" alt="Tela Hoje"></div>
+      <h3>3. Marcar o que recebeu</h3>
+      <p>Na tela <b>Hoje</b>, quando o cliente pagar, toque em <b>Recebi</b>. Tocou sem querer? Use <b>Desfazer</b>.</p>
+    </div>
+  </div>
+
+  <div class="duas" style="grid-template-columns: 1fr 190pt; margin-top: 4pt">
+    <div>
+      <h3 style="font-size:13pt;margin-bottom:6pt">E toda manhã…</h3>
+      <p>No horário que você escolheu, chega no WhatsApp a lista do que cobrar no dia e do que está atrasado.</p>
+      <p><b>Se não tiver nada para cobrar, não chega mensagem.</b> Isso é normal, não quer dizer que parou de funcionar.</p>
+      <p>Se o WhatsApp falhar algum dia, o sistema manda a mesma lista para o seu <b>e-mail</b> (Gmail).</p>
+      <p style="color:var(--muted);font-size:10pt">O horário pode variar uns 15 minutos para mais ou para menos.</p>
+    </div>
+    <div class="wa" style="padding-top:12pt">
+      <div class="zap-msg">💰 <b>Cobranças de hoje (12/11)</b><br>• Maria Souza — R$ 350,00<br>&nbsp;&nbsp;&nbsp;<i>Aulas de inglês</i><br>• João Pereira — R$ 120,00<br>Total: <b>R$ 470,00</b><br><br>⚠️ <b>Em atraso: 1 (R$ 640,00)</b><br>• Padaria Pão Quente — venceu 09/11 — R$ 640,00</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PROBLEMAS ======================= -->
+<section class="pagina">
+  <h2 class="titulo-sec">Se algo der errado</h2>
+  <p class="intro-sec">Os problemas mais comuns e como resolver.</p>
+  <div class="faq">
+    <div><b>A resposta com a chave não chegou</b>
+      <div><p>Espere alguns minutos. Se não vier, envie a mesma mensagem de novo mais tarde, pelo <b>Link 2</b>. Confira se o texto foi exatamente <i>“I allow callmebot to send me messages”</i>.</p></div></div>
+    <div><b>O teste deu erro “WhatsApp não configurado”</b>
+      <div><p>Falta o número ou a chave. Volte em <b>Ajustes ⚙</b>, preencha os dois e toque em <b>Salvar</b> antes de testar.</p></div></div>
+    <div><b>O teste deu outro erro</b>
+      <div><p>Confira se o número tem DDD e é o mesmo WhatsApp que mandou a mensagem do <b>Link 2</b>. A chave só funciona para esse número. Se continuar, peça uma chave nova pelo <b>Link 2</b> e cole de novo em Ajustes.</p></div></div>
+    <div><b>No celular aparece “Não foi possível abrir o arquivo”</b>
+      <div><p>Isso acontece quando o celular está com <b>mais de uma conta Google</b> aberta no navegador. Abra o endereço numa <b>aba anônima</b> e entre só com a sua conta, ou saia das outras contas no navegador.</p></div></div>
+    <div><b>Não chegou mensagem de manhã</b>
+      <div><p>Primeiro, abra o sistema: se não tinha nada para cobrar nem atrasado, a mensagem não é enviada mesmo. Se tinha, veja se chegou um e-mail com a lista. Também vale fazer o <b>teste</b> em Ajustes.</p></div></div>
+    <div><b>Troquei de número de WhatsApp</b>
+      <div><p>Do novo número, repita o <b>passo 4</b> inteiro: Link 2, nova chave e Ajustes.</p></div></div>
+    <div><b>Troquei de celular</b>
+      <div><p>Só repita o <b>passo 3</b> (abrir o endereço e colocar o ícone na tela). Seus clientes continuam todos lá.</p></div></div>
+    <div><b>Funcionava e parou de mandar no WhatsApp</b>
+      <div><p>De vez em quando o CallMeBot muda. Peça uma nova chave pelo <b>Link 2</b> e cole em Ajustes. Se mesmo assim não funcionar, fale com quem te enviou este manual: pode ser que o número do CallMeBot tenha mudado.</p></div></div>
+    <div><b>Perdi o endereço do sistema</b>
+      <div><p>No computador, abra a planilha <b>“Cópia de Sistema de Cobranças”</b> no seu Google Drive <span class="seta">›</span> <span class="mn">Extensões</span> <span class="seta">›</span> <span class="mn">Apps Script</span> <span class="seta">›</span> <span class="bt">Implantar</span> <span class="seta">›</span> <span class="mn">Gerenciar implantações</span>. O endereço está lá, em “URL do app da Web”.</p></div></div>
+  </div>
+</section>
+
+</body>
+</html>
