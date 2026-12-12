@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Norival Bar · Cardápio</title>
+<meta name="description" content="Cardápio digital do Norival Bar — gastrobar, restaurante e pizzaria em Mogi das Cruzes desde 2011.">
+<meta name="theme-color" content="#0e0a07">
+<meta property="og:title" content="Norival Bar · Cardápio">
+<meta property="og:description" content="Porções, chapa, pizzas, drinks e vinhos. Gastrobar em Mogi das Cruzes desde 2011.">
+<meta property="og:image" content="img/fachada.webp">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/fachada.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+
+<!-- INTRO -->
+<div class="intro" id="intro" aria-hidden="true">
+  <img src="img/icon.png" alt="">
+  <span>Norival</span>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="topo">
+  <div class="hero-bg"><img src="img/fachada.webp" alt="Fachada do Norival Bar à noite"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <img class="hero-icon" src="img/icon.png" alt="">
+    <p class="hero-kicker">Gastrobar · Restaurante · Pizzaria</p>
+    <h1 class="hero-title" aria-label="Norival">
+      <span>N</span><span>O</span><span>R</span><span>I</span><span>V</span><span>A</span><span>L</span>
+    </h1>
+    <div class="hero-rule"><i></i><b>BAR</b><i></i></div>
+    <p class="hero-sub">Desde 2011 · Mogi das Cruzes</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#cardapio">Abrir cardápio</a>
+      <a class="btn btn-ghost" href="https://instagram.com/norivalbarmogi" target="_blank" rel="noopener">@norivalbarmogi</a>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#cardapio" aria-label="Rolar para o cardápio"><span></span></a>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Chopp gelado</span><em>✦</em><span>Pagode todo sábado</span><em>✦</em><span>Gastronomia de qualidade</span><em>✦</em><span>Ambiente familiar</span><em>✦</em><span>Feijoada aos sábados</span><em>✦</em><span>Rodízio de pizzas</span><em>✦</em>
+    <span>Chopp gelado</span><em>✦</em><span>Pagode todo sábado</span><em>✦</em><span>Gastronomia de qualidade</span><em>✦</em><span>Ambiente familiar</span><em>✦</em><span>Feijoada aos sábados</span><em>✦</em><span>Rodízio de pizzas</span><em>✦</em>
+  </div>
+</div>
+
+<main>
+  <!-- STICKY NAV -->
+  <nav class="catnav" id="cardapio" aria-label="Categorias">
+    <div class="catnav-inner">
+      <button class="search-btn" id="searchBtn" aria-label="Buscar no cardápio">
+        <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="searchbar" id="searchbar">
+      <input id="search" type="search" placeholder="Buscar: picanha, gin, catupiry…" autocomplete="off" enterkeyhint="search">
+      <button id="searchClose" aria-label="Fechar busca">✕</button>
+    </div>
+  </nav>
+
+  <!-- MOSAIC INDEX -->
+  <section class="mosaic-wrap reveal">
+    <p class="eyebrow">O que vai ser hoje?</p>
+    <h2 class="display">Escolha por onde começar</h2>
+    <div class="mosaic" id="mosaic"></div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="agenda reveal" id="agenda">
+    <p class="eyebrow">Programação da casa</p>
+    <h2 class="display">Dias que valem a semana</h2>
+    <div class="agenda-grid">
+      <article class="event event-feijoada tilt">
+        <img src="img/feijoada.webp" alt="Feijoada completa" loading="lazy">
+        <div class="event-body">
+          <span class="event-tag">Todo sábado</span>
+          <h3>Feijoada com Pagode</h3>
+          <p class="event-time">Buffet almoço · 12h às 16h</p>
+          <p>Consulte valores e reservas com os garçons.</p>
+        </div>
+      </article>
+      <article class="event event-rodizio tilt">
+        <img src="img/pizza.webp" alt="Pizza de tomate cereja e manjericão" loading="lazy">
+        <div class="event-body">
+          <span class="event-tag">Ter · Qua · Qui · Dom</span>
+          <h3>Rodízio de Pizzas</h3>
+          <p class="event-time">Ter a Qui 18h–23h · Dom 18h–22h</p>
+          <button class="link-btn" id="rodizioBtn">Ver os 28 sabores →</button>
+        </div>
+      </article>
+      <article class="event event-party">
+        <div class="event-body">
+          <span class="event-tag">Eventos</span>
+          <h3>Comemore com a gente</h3>
+          <p>Aniversário ou confraternização? Temos <strong>propostas exclusivas</strong>. Fale com a equipe.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div id="menu"></div>
+
+  <p class="empty" id="empty" hidden>Nada encontrado. Tente outro nome. 🍻</p>
+</main>
+
+<footer class="footer">
+  <img src="img/icon.png" alt="" class="footer-icon">
+  <p class="footer-name">Norival <span>Bar</span></p>
+  <p>Gastrobar · Restaurante · Pizzaria<br>Mogi das Cruzes · SP · Desde 2011</p>
+  <a class="btn btn-ghost" href="https://instagram.com/norivalbarmogi" target="_blank" rel="noopener">Siga @norivalbarmogi</a>
+  <p class="footer-small">Preços em reais. Sujeitos a alteração sem aviso prévio.</p>
+</footer>
+
+<!-- COMANDA -->
+<button class="fab" id="fab" aria-label="Abrir minha comanda">
+  <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  <span class="fab-total" id="fabTotal">R$ 0,00</span>
+  <span class="fab-count" id="fabCount">0</span>
+</button>
+
+<div class="sheet-backdrop" id="backdrop"></div>
+<aside class="sheet" id="sheet" aria-label="Minha comanda" aria-hidden="true">
+  <div class="sheet-grip"></div>
+  <header class="sheet-head">
+    <div>
+      <h2>Minha comanda</h2>
+      <p>Monte, some e mostre ao garçom.</p>
+    </div>
+    <button class="sheet-close" id="sheetClose" aria-label="Fechar">✕</button>
+  </header>
+  <ul class="sheet-list" id="sheetList"></ul>
+  <div class="sheet-foot">
+    <div class="split">
+      <span>Dividir por</span>
+      <button id="splitMinus" aria-label="Menos pessoas">−</button>
+      <b id="splitN">1</b>
+      <button id="splitPlus" aria-label="Mais pessoas">+</button>
+      <span class="split-val" id="splitVal"></span>
+    </div>
+    <div class="sheet-total"><span>Total</span><b id="sheetTotal">R$ 0,00</b></div>
+    <button class="btn btn-ghost small" id="clearBtn">Limpar comanda</button>
+    <p class="sheet-note">Simulação para você se organizar. O pedido é feito com o garçom. Taxa de serviço não inclusa.</p>
+  </div>
+</aside>
+
+<!-- RODIZIO MODAL -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card">
+    <button class="sheet-close" id="modalClose" aria-label="Fechar">✕</button>
+    <p class="eyebrow">Rodízio</p>
+    <h2 class="script-title">Pizzas</h2>
+    <p class="modal-time">Terças, quartas e quintas das 18h às 23h<br>Domingos das 18h às 22h</p>
+    <h3>Salgadas</h3>
+    <ul class="pill-list" id="rodSalg"></ul>
+    <h3>Doces</h3>
+    <ul class="pill-list sweet" id="rodDoce"></ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
