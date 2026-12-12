@@ -103,15 +103,20 @@
       c.classList.toggle('on', on);
     });
   };
+  /* scrollspy sem medir nada no scroll: IntersectionObserver */
   const spyTargets = [$('#agenda'), ...$$('.sec')];
-  const readSpy = () => {
-    const y = innerHeight * 0.35;
-    let cur = null;
-    for (const el of spyTargets) { if (!el.hidden && el.getBoundingClientRect().top <= y) cur = el.id; }
-    return cur;
-  };
+  const visible = new Set();
   let lastSpy;
-  const onSpy = () => { const c = readSpy(); if (c !== lastSpy) { lastSpy = c; setActive(c); } };
+  const onSpy = () => {
+    let cur = null;
+    for (const el of spyTargets) if (visible.has(el) && !el.hidden) { cur = el.id; }
+    if (cur && cur !== lastSpy) { lastSpy = cur; setActive(cur); }
+  };
+  const spyIO = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
+    onSpy();
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  spyTargets.forEach(el => spyIO.observe(el));
 
   /* ---------- reveal ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
@@ -119,34 +124,32 @@
   }), { rootMargin: '0px 0px -8% 0px' });
   $$('.reveal, .item').forEach(el => io.observe(el));
 
-  /* ---------- scroll: hero fade + parallax (le tudo, depois escreve) ---------- */
-  const banners = $$('.banner img');
-  const hero = $('.hero-inner');
-  let ticking = false, heroDone = false;
-  const frame = () => {
-    ticking = false;
-    const vh = innerHeight, y = scrollY;
-    const spy = readSpy();
-    const rects = reduce ? [] : banners.map(img => img.parentElement.getBoundingClientRect());
-    if (spy !== lastSpy) { lastSpy = spy; setActive(spy); }
-    if (!reduce) {
-      rects.forEach((r, i) => {
-        if (r.bottom < 0 || r.top > vh) return;
-        const p = (r.top + r.height / 2 - vh / 2) / vh;
-        banners[i].style.transform = `translate3d(0,${(p * -60).toFixed(1)}px,0) scale(1.02)`;
-      });
-      if (y < vh) {
-        const k = Math.min(1, y / (vh * 0.75));
-        const e = k * k * (3 - 2 * k);
-        hero.style.transform = `translate3d(0,${(y * 0.4).toFixed(1)}px,0) scale(${(1 - e * 0.08).toFixed(3)})`;
-        hero.style.opacity = (1 - e).toFixed(3);
-        heroDone = false;
-      } else if (!heroDone) { hero.style.opacity = 0; heroDone = true; }
-    }
-    fab.classList.toggle('show', y > vh * 0.6 || count() > 0);
-  };
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
-  addEventListener('scroll', onScroll, { passive: true });
+  /* botão da comanda aparece quando o topo sai da tela */
+  let heroGone = false;
+  new IntersectionObserver(([e]) => {
+    heroGone = !e.isIntersecting && e.boundingClientRect.top < 0;
+    fab.classList.toggle('show', heroGone || count() > 0);
+  }).observe($('.marquee'));
+
+  /* ---------- hero fade ----------
+     Navegador com scroll-driven animations (Safari 26+, Chrome): tudo em CSS, zero JS.
+     Fallback: só opacity num rAF (barato, sem medir layout). */
+  const cssScroll = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
+  const onScroll = () => {};
+  if (!cssScroll && !reduce) {
+    const hero = $('.hero-inner');
+    let ticking = false, vh = innerHeight;
+    addEventListener('resize', () => { vh = innerHeight; }, { passive: true });
+    const frame = () => {
+      ticking = false;
+      const y = scrollY;
+      if (y > vh) return;
+      const k = Math.min(1, y / (vh * 0.7));
+      hero.style.opacity = 1 - k;
+      hero.style.transform = `translate3d(0,${-k * 60}px,0)`;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  }
 
   /* ---------- pointer glow + tilt ---------- */
   const glow = $('.glow');

@@ -282,3 +282,23 @@ body.lock{overflow:hidden}
   .sec-body:not(.two) .group-head,.sec-body:not(.two) .group-note{break-after:avoid}
   .sec-body.two .group-head{position:static}
 }
+
+/* ===== performance: hero como cortina ===== */
+.hero{position:sticky;top:0;z-index:0}
+.marquee,main,.footer{position:relative;z-index:1;background-color:var(--bg)}
+.marquee{background:linear-gradient(90deg,#1a120b,#120d08,#1a120b)}
+.hero::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;z-index:2}
+.hero-inner{z-index:1}
+@supports (animation-timeline: scroll()){
+  .hero-inner{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 70svh}
+  .hero::after{animation:heroDim linear both;animation-timeline:scroll(root);animation-range:0 90svh}
+  .banner img{animation:par linear both;animation-timeline:view();animation-range:cover}
+}
+@keyframes heroOut{to{opacity:0;transform:translate3d(0,-60px,0)}}
+@keyframes heroDim{to{opacity:.85}}
+@keyframes par{from{transform:translate3d(0,-12%,0)}to{transform:translate3d(0,12%,0)}}
+/* celular: sem camadas fixas pesadas por cima da página */
+@media (hover:none){
+  .grain,.glow{display:none}
+  .hero-icon{filter:none}
+}
