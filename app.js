@@ -26,10 +26,9 @@
   const ITEMS = {}; // id -> {name, price}
 
   const addBtn = (id, price, label) => `
-    <button class="add" data-id="${id}" aria-label="Adicionar ${esc(ITEMS[id].name)} à comanda">
+    <span class="add">
       <span>${label ? `<span class="lbl">${label}</span>` : ''}<span class="price"><small>R$</small>${brl(price)}</span></span>
-      <span class="plus">+</span>
-    </button>`;
+    </span>`;
 
   const itemHTML = (it, g, s) => {
     const badges = (it.star ? '<span class="badge">Da casa</span>' : '') + (it.hot ? '<span class="badge hot">Premium</span>' : '');
@@ -124,18 +123,10 @@
   }), { rootMargin: '0px 0px -8% 0px' });
   $$('.reveal, .item').forEach(el => io.observe(el));
 
-  /* botão da comanda aparece quando o topo sai da tela */
-  let heroGone = false;
-  new IntersectionObserver(([e]) => {
-    heroGone = !e.isIntersecting && e.boundingClientRect.top < 0;
-    fab.classList.toggle('show', heroGone || count() > 0);
-  }).observe($('.marquee'));
-
   /* ---------- hero fade ----------
      Navegador com scroll-driven animations (Safari 26+, Chrome): tudo em CSS, zero JS.
      Fallback: só opacity num rAF (barato, sem medir layout). */
   const cssScroll = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
-  const onScroll = () => {};
   if (!cssScroll && !reduce) {
     const hero = $('.hero-inner');
     let ticking = false, vh = innerHeight;
@@ -200,87 +191,6 @@
   input.addEventListener('input', runSearch);
   input.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
 
-  /* ---------- comanda ---------- */
-  const KEY = 'norival-comanda-v1';
-  let cart = {};
-  try { cart = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { cart = {}; }
-  Object.keys(cart).forEach(k => { if (!ITEMS[k]) delete cart[k]; });
-  let split = 1;
-  const fab = $('#fab'), sheet = $('#sheet'), backdrop = $('#backdrop');
-  const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
-  const total = () => Object.entries(cart).reduce((a, [k, q]) => a + ITEMS[k].price * q, 0);
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} };
-
-  const renderCart = () => {
-    const t = total(), c = count();
-    $('#fabCount').textContent = c;
-    $('#fabTotal').textContent = c ? money(t) : 'Comanda';
-    $('#sheetTotal').textContent = money(t);
-    $('#splitN').textContent = split;
-    $('#splitVal').textContent = split > 1 ? money(t / split) + ' cada' : '';
-    const entries = Object.entries(cart);
-    $('#sheetList').innerHTML = entries.length ? entries.map(([k, q]) => `
-      <li><span class="n">${esc(ITEMS[k].name)}</span>
-      <div class="qty"><button data-dec="${k}" aria-label="Remover um">−</button><b>${q}</b><button data-inc="${k}" aria-label="Adicionar um">+</button></div>
-      <span class="u">${ITEMS[k].unit ? esc(ITEMS[k].unit) + ' · ' : ''}${money(ITEMS[k].price)}</span></li>`).join('')
-      : '<li class="sheet-empty">Sua comanda está vazia.<br>Toque no preço de qualquer item para somar.</li>';
-    if (c > 0) fab.classList.add('show');
-  };
-
-  const toast = msg => {
-    const t = $('#toast'); t.textContent = msg; t.classList.add('on');
-    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1600);
-  };
-
-  const fly = (from) => {
-    if (reduce) return;
-    const a = from.getBoundingClientRect(), b = fab.getBoundingClientRect();
-    const d = document.createElement('div'); d.className = 'fly'; document.body.appendChild(d);
-    const sx = a.left + a.width / 2, sy = a.top + a.height / 2, ex = b.left + 30, ey = b.top + b.height / 2;
-    d.animate([
-      { transform: `translate(${sx}px,${sy}px) scale(1)`, opacity: 1 },
-      { transform: `translate(${(sx + ex) / 2}px,${Math.min(sy, ey) - 120}px) scale(1.3)`, opacity: 1, offset: .5 },
-      { transform: `translate(${ex}px,${ey}px) scale(.4)`, opacity: .2 }
-    ], { duration: 700, easing: 'cubic-bezier(.5,0,.5,1)' }).onfinish = () => d.remove();
-    d.style.left = d.style.top = '-7px';
-  };
-
-  document.addEventListener('click', e => {
-    const b = e.target.closest('.add');
-    if (b) {
-      const id = b.dataset.id;
-      cart[id] = (cart[id] || 0) + 1; save();
-      fab.classList.add('show');
-      fly(b);
-      b.classList.remove('added'); void b.offsetWidth; b.classList.add('added');
-      setTimeout(() => { fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump'); renderCart(); }, reduce ? 0 : 600);
-      if (navigator.vibrate) navigator.vibrate(12);
-      toast(`+1 ${ITEMS[id].name}${ITEMS[id].unit && ITEMS[id].unit.length < 18 ? ' · ' + ITEMS[id].unit : ''}`);
-      return;
-    }
-    const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
-    if (inc) { cart[inc.dataset.inc]++; save(); renderCart(); }
-    if (dec) { const k = dec.dataset.dec; if (--cart[k] <= 0) delete cart[k]; save(); renderCart(); }
-  });
-
-  const openSheet = () => { sheet.classList.add('on'); backdrop.classList.add('on'); sheet.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock'); };
-  const closeSheet = () => { sheet.classList.remove('on'); backdrop.classList.remove('on'); sheet.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock'); };
-  fab.onclick = openSheet;
-  $('#sheetClose').onclick = closeSheet;
-  backdrop.onclick = closeSheet;
-  $('#clearBtn').onclick = () => { if (!count() || confirm('Limpar toda a comanda?')) { cart = {}; split = 1; save(); renderCart(); } };
-  $('#splitPlus').onclick = () => { split = Math.min(30, split + 1); renderCart(); };
-  $('#splitMinus').onclick = () => { split = Math.max(1, split - 1); renderCart(); };
-
-  // swipe down to close
-  let sy0 = null;
-  sheet.addEventListener('touchstart', e => { if (e.target.closest('.sheet-list') && $('.sheet-list').scrollTop > 0) return; sy0 = e.touches[0].clientY; }, { passive: true });
-  sheet.addEventListener('touchmove', e => { if (sy0 == null) return; const dy = e.touches[0].clientY - sy0; if (dy > 0) sheet.style.transform = `translateY(${dy}px)`; }, { passive: true });
-  sheet.addEventListener('touchend', e => {
-    if (sy0 == null) return; const dy = e.changedTouches[0].clientY - sy0; sy0 = null; sheet.style.transform = '';
-    if (dy > 110) closeSheet();
-  });
-
   /* ---------- rodizio modal ---------- */
   const modal = $('#modal');
   $('#rodSalg').innerHTML = window.RODIZIO.salgadas.map(n => `<li>${n}</li>`).join('');
@@ -290,8 +200,6 @@
   $('#rodizioBtn').onclick = openModal;
   $('#modalClose').onclick = closeModal;
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeSheet(); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); } });
 
-  renderCart();
-  onScroll();
 })();

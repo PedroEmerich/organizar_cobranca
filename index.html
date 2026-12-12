@@ -121,38 +121,6 @@
   <p class="footer-small">Preços em reais. Sujeitos a alteração sem aviso prévio.</p>
 </footer>
 
-<!-- COMANDA -->
-<button class="fab" id="fab" aria-label="Abrir minha comanda">
-  <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-  <span class="fab-total" id="fabTotal">R$ 0,00</span>
-  <span class="fab-count" id="fabCount">0</span>
-</button>
-
-<div class="sheet-backdrop" id="backdrop"></div>
-<aside class="sheet" id="sheet" aria-label="Minha comanda" aria-hidden="true">
-  <div class="sheet-grip"></div>
-  <header class="sheet-head">
-    <div>
-      <h2>Minha comanda</h2>
-      <p>Monte, some e mostre ao garçom.</p>
-    </div>
-    <button class="sheet-close" id="sheetClose" aria-label="Fechar">✕</button>
-  </header>
-  <ul class="sheet-list" id="sheetList"></ul>
-  <div class="sheet-foot">
-    <div class="split">
-      <span>Dividir por</span>
-      <button id="splitMinus" aria-label="Menos pessoas">−</button>
-      <b id="splitN">1</b>
-      <button id="splitPlus" aria-label="Mais pessoas">+</button>
-      <span class="split-val" id="splitVal"></span>
-    </div>
-    <div class="sheet-total"><span>Total</span><b id="sheetTotal">R$ 0,00</b></div>
-    <button class="btn btn-ghost small" id="clearBtn">Limpar comanda</button>
-    <p class="sheet-note">Simulação para você se organizar. O pedido é feito com o garçom. Taxa de serviço não inclusa.</p>
-  </div>
-</aside>
-
 <!-- RODIZIO MODAL -->
 <div class="modal" id="modal" aria-hidden="true">
   <div class="modal-card">
@@ -167,7 +135,6 @@
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
