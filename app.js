@@ -104,12 +104,14 @@
     });
   };
   const spyTargets = [$('#agenda'), ...$$('.sec')];
-  const onSpy = () => {
+  const readSpy = () => {
     const y = innerHeight * 0.35;
     let cur = null;
-    for (const el of spyTargets) { if (el.offsetParent !== null && el.getBoundingClientRect().top <= y) cur = el.id; }
-    setActive(cur);
+    for (const el of spyTargets) { if (!el.hidden && el.getBoundingClientRect().top <= y) cur = el.id; }
+    return cur;
   };
+  let lastSpy;
+  const onSpy = () => { const c = readSpy(); if (c !== lastSpy) { lastSpy = c; setActive(c); } };
 
   /* ---------- reveal ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
@@ -117,28 +119,33 @@
   }), { rootMargin: '0px 0px -8% 0px' });
   $$('.reveal, .item').forEach(el => io.observe(el));
 
-  /* ---------- parallax ---------- */
+  /* ---------- scroll: hero fade + parallax (le tudo, depois escreve) ---------- */
   const banners = $$('.banner img');
-  let ticking = false;
-  const onScroll = () => {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      onSpy();
-      if (reduce) return;
-      const vh = innerHeight;
-      banners.forEach(img => {
-        const r = img.parentElement.getBoundingClientRect();
+  const hero = $('.hero-inner');
+  let ticking = false, heroDone = false;
+  const frame = () => {
+    ticking = false;
+    const vh = innerHeight, y = scrollY;
+    const spy = readSpy();
+    const rects = reduce ? [] : banners.map(img => img.parentElement.getBoundingClientRect());
+    if (spy !== lastSpy) { lastSpy = spy; setActive(spy); }
+    if (!reduce) {
+      rects.forEach((r, i) => {
         if (r.bottom < 0 || r.top > vh) return;
         const p = (r.top + r.height / 2 - vh / 2) / vh;
-        img.style.transform = `translate3d(0,${p * -60}px,0) scale(1.02)`;
+        banners[i].style.transform = `translate3d(0,${(p * -60).toFixed(1)}px,0) scale(1.02)`;
       });
-      const hero = $('.hero-inner');
-      const y = scrollY;
-      if (y < vh) { hero.style.transform = `translateY(${y * 0.35}px)`; hero.style.opacity = 1 - y / (vh * 0.8); }
-      fab.classList.toggle('show', y > vh * 0.6 || count() > 0);
-    });
+      if (y < vh) {
+        const k = Math.min(1, y / (vh * 0.75));
+        const e = k * k * (3 - 2 * k);
+        hero.style.transform = `translate3d(0,${(y * 0.4).toFixed(1)}px,0) scale(${(1 - e * 0.08).toFixed(3)})`;
+        hero.style.opacity = (1 - e).toFixed(3);
+        heroDone = false;
+      } else if (!heroDone) { hero.style.opacity = 0; heroDone = true; }
+    }
+    fab.classList.toggle('show', y > vh * 0.6 || count() > 0);
   };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', onScroll, { passive: true });
 
   /* ---------- pointer glow + tilt ---------- */
